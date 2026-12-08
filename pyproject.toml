@@ -1,0 +1,51 @@
+[project]
+name = "colbert-rag"
+version = "0.1.0"
+description = "ColBERT late-interaction retrieval with ColBERTv2 residual compression and PLAID-style search, used as the retriever in a RAG pipeline."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "developer1010x" }]
+requires-python = ">=3.12"
+dependencies = [
+    "huggingface-hub>=2.6.0",
+    "numpy>=2.5.5",
+    "safetensors>=0.8.0",
+    "torch>=2.15.0",
+    "transformers>=5.27.0",
+]
+
+[project.scripts]
+colbert-rag = "colbert_rag.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "needs_model: requires the downloaded ColBERTv2 checkpoint (make data); excluded in CI",
+    "needs_data: requires the downloaded SciFact dataset (make data); excluded in CI",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+# CPU-only PyTorch wheels on Linux (CI); macOS keeps the default PyPI wheel (MPS).
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

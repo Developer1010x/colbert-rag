@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install (CPU-only torch from the PyTorch index, pinned by uv.lock)
+        run: uv sync --locked
+      - name: Lint
+        run: make lint
+      - name: Tests (no checkpoint / dataset downloads)
+        run: make test-ci

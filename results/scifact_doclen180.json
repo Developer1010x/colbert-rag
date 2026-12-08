@@ -1,0 +1,88 @@
+{
+  "dataset": "BEIR SciFact (test)",
+  "num_docs": 5183,
+  "num_queries": 300,
+  "num_token_embeddings": 815632,
+  "hardware": {
+    "machine": "arm64",
+    "system": "Darwin 25.6.0",
+    "torch": "2.15.0",
+    "encode_device": "mps:0",
+    "search_device": "cpu",
+    "low_power_mode": "on"
+  },
+  "plaid_config": {
+    "nprobe": 2,
+    "t_cs": 0.45,
+    "ndocs": 1024
+  },
+  "results": {
+    "BM25 (ours)": {
+      "ndcg@10": 0.6693121476564907,
+      "recall@100": 0.8858888888888888,
+      "p50_ms": 0.26,
+      "p95_ms": 0.49,
+      "index_mb": 4.06
+    },
+    "MiniLM-L6 bi-encoder": {
+      "ndcg@10": 0.6450816521455776,
+      "recall@100": 0.925,
+      "p50_ms": 0.12,
+      "p95_ms": 0.47,
+      "index_mb": 7.59,
+      "query_encode_ms": 4.88,
+      "corpus_encode_s": 129.2
+    },
+    "ColBERTv2 exact (fp16)": {
+      "ndcg@10": 0.6464095536491115,
+      "recall@100": 0.8942222222222221,
+      "p50_ms": 170.03,
+      "p95_ms": 227.53,
+      "index_mb": 199.13,
+      "query_encode_ms": 18.52,
+      "corpus_encode_s": 513.2
+    },
+    "ColBERTv2 PLAID 2-bit": {
+      "ndcg@10": 0.6469128295711625,
+      "recall@100": 0.8942222222222221,
+      "p50_ms": 156.71,
+      "p95_ms": 224.98,
+      "index_mb": 33.86,
+      "query_encode_ms": 18.52,
+      "overlap@10_vs_exact": 0.9047
+    },
+    "ColBERTv2 PLAID 1-bit": {
+      "ndcg@10": 0.6449061666382676,
+      "recall@100": 0.8908888888888888,
+      "p50_ms": 82.77,
+      "p95_ms": 108.32,
+      "index_mb": 21.41,
+      "query_encode_ms": 18.52,
+      "overlap@10_vs_exact": 0.832
+    }
+  },
+  "compression": {
+    "2bit": {
+      "mean_cosine": 0.9744516611099243,
+      "p01_cosine": 0.849854052066803,
+      "bytes_per_vector": 36,
+      "fp16_bytes_per_vector": 256,
+      "compression_ratio_vs_fp16": 7.11,
+      "max_dim_error_bound": 0.3574230670928955,
+      "num_centroids": 8192,
+      "kmeans_seconds": 81.1,
+      "compress_seconds": 8.5
+    },
+    "1bit": {
+      "mean_cosine": 0.9423590898513794,
+      "p01_cosine": 0.7513230443000793,
+      "bytes_per_vector": 20,
+      "fp16_bytes_per_vector": 256,
+      "compression_ratio_vs_fp16": 12.8,
+      "max_dim_error_bound": 0.3857268989086151,
+      "num_centroids": 8192,
+      "kmeans_seconds": 91.0,
+      "compress_seconds": 9.6
+    }
+  }
+}

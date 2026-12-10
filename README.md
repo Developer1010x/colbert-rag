@@ -169,7 +169,7 @@ Sources:
 
 The pipeline first tries a local Ollama server (`/api/tags`, then `/api/generate` on each
 installed model) and uses the first model that returns text. On the development machine no
-Ollama server was reachable, so the **extractive fallback** ran and says so in its output: the
+Ollama server was reachable, so the **extractive fallback** ran and said so in its output: the
 top-5 PLAID passages are split into sentences, each sentence is scored against the question with
 ColBERT MaxSim, and the best three are quoted verbatim with `[n]` citations. As the example
 shows, the fallback finds topical sentences but does not *answer* (it cannot say "yes/no"), and
@@ -194,7 +194,7 @@ evaluated on the test set, and 30 steps is far too few to matter).
 
 * **Own model code, published weights.** Training ColBERTv2 needs MS MARCO hard negatives and a
   cross-encoder teacher; that would be weeks of GPU time and is not the point. Loading the MIT
-  checkpoint into a ~100-line module keeps every architectural detail (markers, `[MASK]`
+  checkpoint into a short module keeps every architectural detail (markers, `[MASK]`
   augmentation, punctuation masking, projection) explicit and testable, and the near-exact match
   with the paper's 0.693 is evidence that those details are right.
 * **Padded tensors instead of custom kernels.** Batched MaxSim and centroid interaction use
@@ -211,8 +211,9 @@ evaluated on the test set, and 30 steps is far too few to matter).
 * **Exact search is the correctness oracle.** Tests require PLAID with a lossless codec and no
   pruning to reproduce brute-force rankings and scores exactly, so any later optimisation of the
   fast path is checked against the slow, obviously-correct one.
-* **Extractive fallback instead of a bigger model.** The brief forbids pulling models; a
-  fallback that clearly announces itself is more honest than a silent degraded answer.
+* **Extractive fallback instead of a bigger model.** The project does not download a
+  language model; a fallback that clearly announces itself is more honest than a silently degraded
+  answer.
 
 ## Reproducing the results
 
@@ -265,6 +266,12 @@ model hubs.
 * **The fine-tune is a demonstration** of the objective on SciFact's training queries, not a
   training recipe: weights are not saved and not evaluated.
 * SciFact is licensed **CC BY-NC 2.0** (per BEIR); it is downloaded at run time, not redistributed.
+
+## Documentation
+
+- [Requirements](docs/REQUIREMENTS.md)
+- [Design](docs/DESIGN.md)
+- [Explained](EXPLAINED.md)
 
 ## Licence
 
